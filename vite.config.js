@@ -6,7 +6,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
-    // The three.js chunk (~270 kB gzipped) is lazy-loaded after first paint, so it never blocks the page.
+    // The three.js chunk (~275 kB gzipped) only loads when the inspect studio opens.
     chunkSizeWarningLimit: 1100,
   },
   test: {

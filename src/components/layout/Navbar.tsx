@@ -13,7 +13,7 @@ type NavbarProps = {
 };
 
 const links = [
-  { label: 'The Rail', href: '#rail' },
+  { label: 'The Atelier', href: '#atelier' },
   { label: 'Collection', href: '#collection' },
   { label: 'Lookbook', href: '#lookbook' },
   { label: 'Our story', href: '#story' },

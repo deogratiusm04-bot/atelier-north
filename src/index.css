@@ -349,68 +349,14 @@ img { display: block; width: 100%; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* ---------- The Atelier Rail ---------- */
-.rail-section { position: relative; outline: none; background: radial-gradient(120% 80% at 50% 30%, #f6f2ea 0%, #ece5d9 62%, #e2d9ca 100%); transition: background .8s ease, color .5s ease; }
-.rail-section.is-spotlight { background: radial-gradient(70% 70% at 50% 45%, #3a342d 0%, #1c1a17 70%, #121110 100%); color: #f3eee6; }
-.rail-stage { position: relative; height: clamp(560px, calc(100svh - 170px), 900px); overflow: hidden; }
-.rail-canvas { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; user-select: none; }
-.rail-canvas:active { cursor: grabbing; }
-.rail-headline { position: absolute; z-index: 2; top: clamp(22px, 4vh, 44px); left: 50%; width: min(92%, 760px); transform: translateX(-50%); text-align: center; pointer-events: none; }
-.rail-headline h2 { margin: 14px 0 8px; font-family: var(--serif); font-size: clamp(40px, 5.6vw, 78px); font-weight: 400; letter-spacing: -.045em; line-height: .95; }
-.rail-headline p { margin: 0; color: #7b746b; font-size: 11px; letter-spacing: .04em; }
-.is-spotlight .rail-headline p, .is-spotlight .eyebrow { color: #a59c8f; }
-.is-spotlight .eyebrow-line { background: #a59c8f; }
 .rail-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; color: #8c857b; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .rail-loading span { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #8c857b, transparent); animation: rail-load 1.2s ease-in-out infinite; }
 @keyframes rail-load { 50% { transform: scaleX(.3); } }
-.rail-hint { position: absolute; z-index: 2; top: 50%; right: 4%; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 999px; background: rgb(250 249 246 / 82%); backdrop-filter: blur(8px); color: #5f5a53; font-size: 9px; letter-spacing: .06em; pointer-events: none; }
-.rail-label { position: absolute; z-index: 2; bottom: 22px; left: 50%; display: flex; align-items: center; gap: 18px; padding: 10px 10px 10px 20px; transform: translateX(-50%); border: 1px solid rgb(255 255 255 / 55%); background: rgb(250 249 246 / 78%); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 18px 50px -24px rgb(40 32 22 / 45%); white-space: nowrap; }
-.is-spotlight .rail-label { border-color: rgb(255 255 255 / 10%); background: rgb(28 26 23 / 72%); color: #f3eee6; }
-.rail-label-copy { display: flex; align-items: baseline; gap: 14px; min-width: 240px; }
-.rail-label-index { color: #9b9387; font-size: 9px; letter-spacing: .12em; }
-.rail-label-name { font-family: var(--serif); font-size: 17px; }
-.rail-label-price { color: #6f695f; font-size: 11px; }
-.is-spotlight .rail-label-price { color: #b9b0a3; }
-.rail-swatches { display: flex; gap: 8px; padding: 0 4px; }
-.rail-label-actions { display: flex; align-items: center; gap: 6px; }
-.rail-label-actions .button { min-height: 40px; gap: 12px; padding: 0 16px; }
-.button-ghost { border-color: #cfc8bc; background: transparent; color: inherit; }
-.button-ghost:hover { border-color: currentColor; }
 .save-toggle { border-radius: 50%; transition: color .2s ease, transform .2s ease; }
 .save-toggle:active { transform: scale(.9); }
 .save-toggle.saved { color: #b0503b; }
 .save-toggle.saved svg { fill: currentColor; }
-.rail-controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 0 20px; border-top: 1px solid rgb(0 0 0 / 7%); }
-.is-spotlight .rail-controls { border-color: rgb(255 255 255 / 8%); }
-.rail-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
-.rail-chips button { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: inherit; font-size: 9px; letter-spacing: .04em; opacity: .65; cursor: pointer; transition: opacity .2s ease, border-color .2s ease, background .2s ease; }
-.rail-chips button span { font-size: 8px; opacity: .6; }
-.rail-chips button:hover { opacity: 1; }
-.rail-chips button.active { border-color: currentColor; opacity: 1; }
-.rail-index { display: flex; align-items: center; justify-content: safe center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.rail-index button { min-width: 26px; height: 26px; padding: 0 4px; border: 0; background: transparent; color: inherit; font-size: 9px; font-variant-numeric: tabular-nums; opacity: .45; cursor: pointer; transition: opacity .2s ease, background .2s ease; }
-.rail-index button:hover { opacity: .9; }
-.rail-index button.active { background: #252623; color: #fff; opacity: 1; }
-.is-spotlight .rail-index button.active { background: #f3eee6; color: #1c1a17; }
-.rail-index .rail-arrow { display: grid; place-items: center; opacity: .8; }
-.rail-index .rail-arrow:disabled { opacity: .2; cursor: default; }
-.spotlight-toggle { justify-self: end; display: inline-flex; align-items: center; gap: 8px; border: 0; background: transparent; color: inherit; font-size: 9px; letter-spacing: .06em; cursor: pointer; }
-.switch { position: relative; width: 28px; height: 16px; border-radius: 99px; background: #cfc8bc; transition: background .25s ease; }
-.switch span { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.22,1,.36,1); }
-.spotlight-toggle.on .switch { background: #c9a46a; }
-.spotlight-toggle.on .switch span { transform: translateX(12px); }
-.rail-fallback { position: absolute; inset: 22% 0 18%; display: flex; align-items: center; gap: 18px; padding: 0 6%; overflow-x: auto; }
-.rail-fallback button { flex: 0 0 160px; padding: 0; border: 0; background: none; opacity: .6; cursor: pointer; transition: opacity .2s ease, transform .3s ease; }
-.rail-fallback button.active { opacity: 1; transform: translateY(-8px); }
-.rail-fallback img { aspect-ratio: 3 / 4; object-fit: cover; }
 
-@media (max-width: 900px) {
-  .rail-controls { grid-template-columns: 1fr auto; }
-  .rail-index { grid-column: 1 / -1; grid-row: 1; justify-content: center; overflow-x: auto; }
-  .rail-label { right: 12px; left: 12px; flex-wrap: wrap; justify-content: space-between; gap: 10px; transform: none; white-space: normal; }
-  .rail-label-copy { min-width: 0; }
-  .rail-hint { right: 50%; transform: translateX(50%); top: auto; bottom: 150px; }
-}
 
 /* ---------- Navigation additions ---------- */
 .nav-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 4px; border: 0; background: transparent; font-size: 10px; letter-spacing: .035em; cursor: pointer; transition: color .2s ease; }
@@ -557,9 +503,6 @@ img { display: block; width: 100%; }
   .nav-pill .bag-label { display: none; }
 }
 .continue-shopping svg, .empty-bag p svg { display: inline; margin-right: 4px; vertical-align: -2px; }
-.is-spotlight .rail-label .button-dark { background: #f3eee6; color: #1c1a17; }
-.is-spotlight .rail-label .button-dark:hover { background: #fff; }
-.is-spotlight .button-ghost { border-color: rgb(255 255 255 / 25%); }
 
 /* ---------- Hero photo reel ---------- */
 .hero-reel { overflow: hidden; background: #d9d1c4; }
@@ -580,6 +523,33 @@ img { display: block; width: 100%; }
 .hero-shop-look strong { font-family: var(--serif); font-size: 13px; font-weight: 400; }
 .hero-shop-look:hover { background: var(--paper); transform: translateY(-1px); }
 .hero-footnote span:last-child { transition: opacity .3s ease; }
-.rail-section { margin-top: 24px; }
 @media (min-width: 721px) { .hero-stamp { bottom: 150px; } }
 @media (max-width: 720px) { .hero-stamp { bottom: 128px; } .hero-shop-look { right: 12px; left: 12px; top: 12px; } .hero-reel-ui { right: 12px; bottom: 12px; left: 12px; } }
+
+/* ---------- The Atelier: full-bleed photo motion ---------- */
+.atelier-film { position: relative; min-height: clamp(540px, 88svh, 860px); display: flex; overflow: hidden; background: #2c2620; color: #f7f3ec; isolation: isolate; }
+.atelier-film-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.atelier-film-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; user-select: none; }
+.atelier-film-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(24 19 14 / 72%) 0%, rgb(24 19 14 / 38%) 45%, rgb(24 19 14 / 8%) 100%), linear-gradient(0deg, rgb(24 19 14 / 55%) 0%, transparent 35%); }
+.atelier-film-content { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: clamp(72px, 12vh, 130px) 0 30px; }
+.atelier-film-copy { max-width: 520px; }
+.atelier-film .eyebrow { color: #d9cfbf; }
+.atelier-film .eyebrow-line { background: #d9cfbf; }
+.atelier-film h2 { margin: 22px 0 18px; font-family: var(--serif); font-size: clamp(54px, 7vw, 104px); font-weight: 400; letter-spacing: -.05em; line-height: .95; }
+.atelier-film h2 em { font-weight: 400; }
+.atelier-film-copy > p { max-width: 380px; margin: 0 0 30px; color: #e4dccf; font-size: 12px; line-height: 1.9; }
+.atelier-film-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.atelier-film-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid rgb(247 243 236 / 50%); color: #f7f3ec; font-size: 10px; transition: border-color .2s ease; }
+.atelier-film-link:hover { border-color: #f7f3ec; }
+.atelier-film-ui { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; }
+.atelier-film-note { color: #d9cfbf; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.atelier-film-note strong { color: #fff; font-weight: 500; }
+.atelier-film-progress { max-width: 420px; justify-self: end; width: 100%; }
+@media (max-width: 720px) {
+  .atelier-film { min-height: 620px; }
+  .atelier-film-shade { background: linear-gradient(0deg, rgb(24 19 14 / 80%) 0%, rgb(24 19 14 / 45%) 55%, rgb(24 19 14 / 25%) 100%); }
+  .atelier-film-content { justify-content: flex-end; padding: 60px 0 22px; }
+  .atelier-film-ui { grid-template-columns: minmax(0, 1fr) auto; }
+  .atelier-film-note { grid-column: 1 / -1; }
+  .atelier-film-progress { justify-self: stretch; max-width: none; }
+}

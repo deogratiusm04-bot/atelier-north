@@ -59,7 +59,7 @@ export function HeroMotion({ onProduct }: HeroMotionProps) {
         <StaggerItem>
           <div className="hero-actions">
             <a className="button button-dark" href="#collection">Explore the collection <ArrowRight size={16} /></a>
-            <a className="hero-secondary" href="#rail">Step into the Atelier <ArrowDown size={15} /></a>
+            <a className="hero-secondary" href="#atelier">Step into the Atelier <ArrowDown size={15} /></a>
           </div>
         </StaggerItem>
         <div className="hero-footnote" aria-live="polite">
