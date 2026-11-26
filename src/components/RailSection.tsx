@@ -98,8 +98,8 @@ export function RailSection({ onInspect, onAdd }: RailSectionProps) {
     >
       <div className="rail-stage">
         <div className="rail-headline">
-          <span className="eyebrow"><span className="eyebrow-line" /> Autumn / Winter 2026 · The Atelier Rail <span className="eyebrow-line" /></span>
-          <h1>Made to be <em>handled.</em></h1>
+          <span className="eyebrow"><span className="eyebrow-line" /> The Atelier Rail · in 3D <span className="eyebrow-line" /></span>
+          <h2>Made to be <em>handled.</em></h2>
           <p>Drag the rail, lift a piece, turn it in the light.</p>
         </div>
 

@@ -6,6 +6,7 @@ import type { Category, Product, SortOption } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { Lookbook } from '../components/Lookbook';
 import { RailSection } from '../components/RailSection';
+import { HeroMotion } from '../components/HeroMotion';
 import { RevealOnScroll } from '../components/motion/RevealOnScroll';
 import { StaggerContainer } from '../components/motion/StaggerContainer';
 import { StaggerItem } from '../components/motion/StaggerItem';
@@ -41,6 +42,7 @@ export function Home({ onQuickView, onAdd }: HomeProps) {
   return (
     <>
       <main id="top" className="min-h-screen">
+        <HeroMotion onProduct={onQuickView} />
         <RailSection onInspect={onQuickView} onAdd={onAdd} />
 
         <section className="collection section-shell" id="collection">
