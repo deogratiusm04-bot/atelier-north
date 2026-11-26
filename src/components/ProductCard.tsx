@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { Box, Heart, Plus } from 'lucide-react';
+import { useStudio } from '../context/StudioContext';
 import type { CSSProperties } from 'react';
 import type { Product } from '../types';
 
@@ -11,7 +12,9 @@ type ProductCardProps = {
 
 export function ProductCard({ product, onQuickView, onAdd }: ProductCardProps) {
   const [quickAddOpen, setQuickAddOpen] = useState(false);
-  const [selectedColor, setSelectedColor] = useState(0);
+  const { colorways, setColorway, isSaved, toggleWishlist } = useStudio();
+  const selectedColor = colorways[product.id] ?? 0;
+  const saved = isSaved(product.id);
 
   return (
     <article className="product-card">
@@ -21,8 +24,16 @@ export function ProductCard({ product, onQuickView, onAdd }: ProductCardProps) {
           <img className="product-image product-image-alt" src={product.alternateImage} alt="" loading="lazy" />
         </button>
         {product.badge && <span className="product-badge">{product.badge}</span>}
+        <button
+          className={`card-save save-toggle${saved ? ' saved' : ''}`}
+          onClick={() => toggleWishlist(product.id)}
+          aria-pressed={saved}
+          aria-label={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+        >
+          <Heart size={15} />
+        </button>
         <button className="quick-view-button" onClick={() => onQuickView(product)}>
-          Quick view <ArrowUpRight size={14} />
+          Inspect in 3D <Box size={14} />
         </button>
         <button
           className={`quick-add-toggle${quickAddOpen ? ' active' : ''}`}
@@ -61,7 +72,7 @@ export function ProductCard({ product, onQuickView, onAdd }: ProductCardProps) {
             key={color.name}
             className={`color-swatch${selectedColor === index ? ' selected' : ''}`}
             style={{ '--swatch-color': color.value } as CSSProperties}
-            onClick={() => setSelectedColor(index)}
+            onClick={() => setColorway(product.id, index)}
             aria-label={color.name}
             aria-pressed={selectedColor === index}
             title={color.name}

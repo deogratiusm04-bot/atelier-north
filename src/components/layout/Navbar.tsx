@@ -1,20 +1,25 @@
 import { useState } from 'react';
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
-import { ArrowUpRight, Menu, ShoppingBag, X } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion';
+import { ArrowUpRight, Heart, Menu, Ruler, ShoppingBag, X } from 'lucide-react';
 
 type NavbarProps = {
   itemCount: number;
+  savedCount: number;
+  /** Increments whenever something is added, to give the bag a small acknowledgement. */
+  bagPulse: number;
   onBagOpen: () => void;
+  onSavedOpen: () => void;
+  onFitOpen: () => void;
 };
 
 const links = [
-  { label: 'New arrivals', href: '#collection' },
-  { label: 'Collections', href: '#collection' },
+  { label: 'The Rail', href: '#rail' },
+  { label: 'Collection', href: '#collection' },
   { label: 'Lookbook', href: '#lookbook' },
   { label: 'Our story', href: '#story' },
 ];
 
-export function Navbar({ itemCount, onBagOpen }: NavbarProps) {
+export function Navbar({ itemCount, savedCount, bagPulse, onBagOpen, onSavedOpen, onFitOpen }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 50);
   const { scrollY } = useScroll();
@@ -24,7 +29,7 @@ export function Navbar({ itemCount, onBagOpen }: NavbarProps) {
   return (
     <>
       <div className="announcement">
-        Complimentary shipping on all orders over $150 <span>—</span> Thoughtfully made, always
+        Complimentary shipping over $150 <span>—</span> Free fittings at every Atelier
       </div>
       <motion.header
         className="site-header"
@@ -44,10 +49,28 @@ export function Navbar({ itemCount, onBagOpen }: NavbarProps) {
             {links.map((link) => <a key={link.label} href={link.href}>{link.label}</a>)}
           </div>
           <div className="nav-actions">
+            <button className="nav-pill" onClick={onFitOpen} aria-label="Find my size">
+              <Ruler size={15} strokeWidth={1.5} /> <span className="bag-label">Fit</span>
+            </button>
+            <button className="nav-pill" onClick={onSavedOpen} aria-label={`Saved pieces, ${savedCount}`}>
+              <Heart size={16} strokeWidth={1.5} />
+              {savedCount > 0 && <span className="bag-count">{savedCount}</span>}
+            </button>
             <button className="bag-trigger" onClick={onBagOpen} aria-label={`Open shopping bag, ${itemCount} items`}>
               <span className="bag-label">Bag</span>
               <ShoppingBag size={18} strokeWidth={1.5} />
-              <span className="bag-count">{itemCount}</span>
+              <AnimatePresence mode="popLayout" initial={false}>
+                <motion.span
+                  key={bagPulse}
+                  className="bag-count"
+                  initial={shouldReduceMotion ? false : { scale: 0.4, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.4, opacity: 0 }}
+                  transition={{ type: 'spring', stiffness: 520, damping: 26 }}
+                >
+                  {itemCount}
+                </motion.span>
+              </AnimatePresence>
             </button>
             <button
               className="mobile-menu-trigger icon-button"
