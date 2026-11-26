@@ -6,20 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "lint": "oxlint src/App.tsx src/main.tsx src/context/CartContext.tsx src/context/CartContextValue.ts src/hooks/useCart.ts src/hooks/useEscapeKey.ts src/pages/Home.tsx src/components/CartDrawer.tsx src/components/ProductCard.tsx src/components/ProductQuickView.tsx src/components/Lookbook.tsx src/components/layout/Navbar.tsx src/components/layout/Footer.tsx src/data/products.ts src/types/index.ts",
+    "lint": "oxlint src/App.tsx src/main.tsx src/context/CartContext.tsx src/context/CartContextValue.ts src/hooks/useCart.ts src/hooks/useEscapeKey.ts src/pages/Home.tsx src/components/CartDrawer.tsx src/components/ProductCard.tsx src/components/InspectStudio.tsx src/components/RailSection.tsx src/components/FitFinder.tsx src/components/SavedDrawer.tsx src/context/StudioContext.tsx src/three src/components/Lookbook.tsx src/components/layout/Navbar.tsx src/components/layout/Footer.tsx src/data/products.ts src/types/index.ts",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "clsx": "^2.1.1",
     "framer-motion": "^14.12.0",
     "lucide-react": "^1.69.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.4",
@@ -27,6 +30,7 @@
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^6.1.2",
     "jsdom": "^31.0.0",
     "oxlint": "^1.89.0",

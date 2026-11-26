@@ -1,10 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Leaf, Menu as MenuIcon, MoveRight, Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Check, Leaf, Menu as MenuIcon, MoveRight, Search } from 'lucide-react';
 import { products } from '../data/products';
 import type { Category, Product, SortOption } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { Lookbook } from '../components/Lookbook';
+import { RailSection } from '../components/RailSection';
+import { HeroMotion } from '../components/HeroMotion';
 import { RevealOnScroll } from '../components/motion/RevealOnScroll';
 import { StaggerContainer } from '../components/motion/StaggerContainer';
 import { StaggerItem } from '../components/motion/StaggerItem';
@@ -25,10 +27,7 @@ export function Home({ onQuickView, onAdd }: HomeProps) {
   const [category, setCategory] = useState<Category | 'All'>('All');
   const [sort, setSort] = useState<SortOption>('featured');
   const [query, setQuery] = useState('');
-  const heroRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 28]);
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     const filtered = products.filter((item) =>
@@ -43,32 +42,8 @@ export function Home({ onQuickView, onAdd }: HomeProps) {
   return (
     <>
       <main id="top" className="min-h-screen">
-        <section className="hero section-shell" ref={heroRef}>
-          <StaggerContainer className="hero-copy" trigger="mount" staggerChildren={0.12} delayChildren={0.08}>
-            <StaggerItem><span className="eyebrow"><span className="eyebrow-line" /> Autumn / Winter 2026</span></StaggerItem>
-            <StaggerItem><h1>Ease in<br />every <em>detail.</em></h1></StaggerItem>
-            <StaggerItem><p>Thoughtful layers for the way the season unfolds. Designed for now, made to stay.</p></StaggerItem>
-            <StaggerItem>
-              <div className="hero-actions">
-                <a className="button button-dark" href="#collection">Explore the collection <ArrowRight size={16} /></a>
-                <a className="hero-secondary" href="#lookbook">View the lookbook <ArrowDown size={15} /></a>
-              </div>
-            </StaggerItem>
-            <div className="hero-footnote"><span>01 / 03</span><span>New season, familiar feeling</span></div>
-          </StaggerContainer>
-          <div className="hero-visual">
-            <div className="hero-image-frame">
-              <motion.img
-                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=90"
-                alt="Autumn fashion in a softly tailored coat"
-                style={{ y: heroImageY }}
-              />
-            </div>
-            <span className="hero-caption">The shape of a quieter season</span>
-            <span className="hero-vertical-label">A STUDY IN NATURAL FORM</span>
-          </div>
-          <div className="hero-stamp"><span>DESIGNED<br />TO LAST</span><span className="stamp-star">✳</span></div>
-        </section>
+        <HeroMotion onProduct={onQuickView} />
+        <RailSection onInspect={onQuickView} onAdd={onAdd} />
 
         <section className="collection section-shell" id="collection">
           <RevealOnScroll className="section-heading collection-heading">
